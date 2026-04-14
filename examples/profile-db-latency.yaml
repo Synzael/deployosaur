@@ -1,0 +1,15 @@
+apiVersion: deployosaur.io/v1
+kind: Experiment
+metadata:
+  name: profile-db-latency
+spec:
+  target:
+    service: user-profile
+    namespace: staging
+  fault:
+    provider: toxiproxy
+    type: latency
+    config:
+      latency_ms: 500
+      jitter_ms: 50
+  duration: 5m
